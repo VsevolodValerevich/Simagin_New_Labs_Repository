@@ -55,8 +55,72 @@ int main()
                         cs.printConsole();
                     case false:
                         cout << "Нет созданной КС";
-            case 4:
 
+                    case 4: { 
+                        if (isPipeCreated) { 
+                            int locChoice; 
+                            cout << "1 - отправить в ремонт, 0 - вывести из ремонта: ";
+
+                            while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
+                                cin.clear();
+                                cin.ignore(10000, '\n');
+                                cout << "Ошибка! Введите 1 или 0: ";
+                            }
+
+                            pipe.changeRep(locChoice == 1);
+                            cout << "Статус трубы изменен!\n";
+
+                        }
+                        else {
+                            cout << "Нет созданной трубы!\n";
+                        }
+                        break;
+                    }
+
+                    case 5: { 
+                        if (isCsCreated) {
+                            int locChoice;
+                            cout << "1 - запустить цех, 0 - остановить цех: ";
+
+                            while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
+                                cin.clear();
+                                cin.ignore(10000, '\n');
+                                cout << "Ошибка! Введите 1 или 0: ";
+                            }
+
+                            if (locChoice == 1) {
+                                if (cs.startWS()) {
+                                    cout << "Цех успешно запущен!\n";
+                                }
+                                else {
+                                    cout << "Ошибка: все цеха уже работают!\n";
+                                }
+                            }
+                            else {
+                                if (cs.stopWS()) {
+                                    cout << "Цех успешно остановлен!\n";
+                                }
+                                else {
+                                    cout << "Ошибка: все цеха уже остановлены!\n";
+                                }
+                            }
+
+                        }
+                        else {
+                            cout << "Нет созданной КС!\n";
+                        }
+                        break;
+                    }
+             
+
+
+
+
+
+
+
+
+                }
 
 
                 }

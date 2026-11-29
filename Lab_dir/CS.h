@@ -15,8 +15,8 @@ public:
 	void readConsole();
 	void printConsole() const;
 
-	bool startWs();
-	bool stopWs();
+	bool startWS();
+	bool stopWS();
 
 	void save(std::ostream& out) const;
 	void load(std::istream& in);

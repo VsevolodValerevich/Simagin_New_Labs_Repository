@@ -18,7 +18,7 @@ int main()
     bool CsCreated = false;
 
     int choice;
-    
+
     while (true) {
         cout << "Лабораторная работа № 1 Симагин В.В. АА-25-07\n";
         cout << "1. Добавить Трубу\n";
@@ -38,155 +38,152 @@ int main()
         }
 
         switch (choice) {
-            case 1:
-                pipe.readConsole();
-                PipeCreated = true;
-            case 2:
-                cs.readConsole();
-                CsCreated = true;
-            case 3:
-                switch(PipeCreated) {
-                    case true:
-                        pipe.printConsole();
-                    case false:
-                        cout << "Нет созданной трубы";
+        case 1:
+            pipe.readConsole();
+            PipeCreated = true;
+            break;
+        case 2:
+            cs.readConsole();
+            CsCreated = true;
+            break;
+        case 3: {
+            switch (PipeCreated) {
+            case true:
+                pipe.printConsole();
+            case false:
+                cout << "Нет созданной трубы";
                 switch (CsCreated) {
-                    case true:
-                        cs.printConsole();
-                    case false:
-                        cout << "Нет созданной КС";
+                case true:
+                    cs.printConsole();
+                case false:
+                    cout << "Нет созданной КС";
+                }
+            }
+        }
 
-                    case 4: { 
-                        if (PipeCreated) { 
-                            int locChoice; 
-                            cout << "1 - отправить в ремонт, 0 - вывести из ремонта: ";
+        case 4: {
+            if (PipeCreated) {
+                int locChoice;
+                cout << "1 - отправить в ремонт, 0 - вывести из ремонта: ";
 
-                            while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
-                                cin.clear();
-                                cin.ignore(10000, '\n');
-                                cout << "Ошибка! Введите 1 или 0: ";
-                            }
-
-                            pipe.changeRep(locChoice == 1);
-                            cout << "Статус трубы изменен!\n";
-
-                        }
-                        else {
-                            cout << "Нет созданной трубы!\n";
-                        }
-                        break;
-                    }
-
-                    case 5: { 
-                        if (CsCreated) {
-                            int locChoice;
-                            cout << "1 - запустить цех, 0 - остановить цех: ";
-
-                            while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
-                                cin.clear();
-                                cin.ignore(10000, '\n');
-                                cout << "Ошибка! Введите 1 или 0: ";
-                            }
-
-                            if (locChoice == 1) {
-                                if (cs.startWS()) {
-                                    cout << "Цех успешно запущен!\n";
-                                }
-                                else {
-                                    cout << "Ошибка: все цеха уже работают!\n";
-                                }
-                            }
-                            else {
-                                if (cs.stopWS()) {
-                                    cout << "Цех успешно остановлен!\n";
-                                }
-                                else {
-                                    cout << "Ошибка: все цеха уже остановлены!\n";
-                                }
-                            }
-
-                        }
-                        else {
-                            cout << "Нет созданной КС!\n";
-                        }
-                        break;
-
-                    case 6: { 
-                        string filename;
-                        cout << "Введите имя файла для сохранения (например, data.txt): ";
-                        cin >> filename;
-
-                        ofstream out(filename); 
-
-                        if (!out.is_open()) {
-                            cout << "Ошибка! Не удалось создать файл.\n";
-                            break; 
-                        }
-
-                       
-                        out << PipeCreated << " " << CsCreated << "\n";
-
-                        
-                        if (PipeCreated) pipe.save(out);
-                        if (CsCreated) cs.save(out);
-
-                        out.close(); 
-                        cout << "Данные успешно сохранены!\n";
-                        break;
-                    }
-
-                    case 7: {
-                        string filename;
-                        cout << "Введите имя файла для загрузки: ";
-                        cin >> filename;
-
-                        ifstream in(filename); 
-
-                        if (!in.is_open()) {
-                            cout << "Ошибка! Файл не найден.\n";
-                            break; 
-                        }
-
-                        
-                        in >> PipeCreated >> CsCreated;
-
-                        
-                        if (PipeCreated) pipe.load(in);
-                        if (CsCreated) cs.load(in);
-
-                        in.close();
-                        cout << "Данные успешно загружены!\n";
-                        break;
-                    }
-
-                    case 0:
-                        cout << "Выход из программы. До свидания!\n";
-                        return 0; 
-                    }
-
-
-             
-
-
-
-
-
-
-
-
+                while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    cout << "Ошибка! Введите 1 или 0: ";
                 }
 
+                pipe.changeRep(locChoice == 1);
+                cout << "Статус трубы изменен!\n";
 
+            }
+            else {
+                cout << "Нет созданной трубы!\n";
+            }
+            break;
+        }
+
+        case 5: {
+            if (CsCreated) {
+                int locChoice;
+                cout << "1 - запустить цех, 0 - остановить цех: ";
+
+                while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    cout << "Ошибка! Введите 1 или 0: ";
                 }
 
+                if (locChoice == 1) {
+                    if (cs.startWS()) {
+                        cout << "Цех успешно запущен!\n";
+                    }
+                    else {
+                        cout << "Ошибка: все цеха уже работают!\n";
+                    }
                 }
+                else {
+                    if (cs.stopWS()) {
+                        cout << "Цех успешно остановлен!\n";
+                    }
+                    else {
+                        cout << "Ошибка: все цеха уже остановлены!\n";
+                    }
+                }
+
+            }
+            else {
+                cout << "Нет созданной КС!\n";
+            }
+            break;
+
+        case 6: {
+            string filename;
+            cout << "Введите имя файла для сохранения (например, data.txt): ";
+            cin >> filename;
+
+            ofstream out(filename);
+
+            if (!out.is_open()) {
+                cout << "Ошибка! Не удалось создать файл.\n";
+                break;
+            }
+
+
+            out << PipeCreated << " " << CsCreated << "\n";
+
+
+            if (PipeCreated) pipe.save(out);
+            if (CsCreated) cs.save(out);
+
+            out.close();
+            cout << "Данные успешно сохранены!\n";
+            break;
+        }
+
+        case 7: {
+            string filename;
+            cout << "Введите имя файла для загрузки: ";
+            cin >> filename;
+
+            ifstream in(filename);
+
+            if (!in.is_open()) {
+                cout << "Ошибка! Файл не найден.\n";
+                break;
+            }
+
+
+            in >> PipeCreated >> CsCreated;
+
+
+            if (PipeCreated) pipe.load(in);
+            if (CsCreated) cs.load(in);
+
+            in.close();
+            cout << "Данные успешно загружены!\n";
+            break;
+        }
+
+        case 0:
+            cout << "Выход из программы. До свидания!\n";
+            return 0;
+        }
+
+
+
+
+
+
+
+
+
+
 
         }
 
-        
-
 
     }
+
 }
 
 // Запуск программы: CTRL+F5 или меню "Отладка" > "Запуск без отладки"

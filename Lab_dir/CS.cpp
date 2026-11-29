@@ -36,7 +36,7 @@ void CS::printConsole() const {
 	cout << "Класс станции: " << stationClass;
 }
 
-bool CS::startWs() {
+bool CS::startWS() {
 	if (workingWS < totalWS) {
 		workingWS++;
 		return true;
@@ -47,8 +47,8 @@ bool CS::startWs() {
 	
 }
 
-bool CS::stopWs() {
-	if (workinWS > 0) {
+bool CS::stopWS() {
+	if (workingWS > 0) {
 		workingWS--;
 		return true;
 	}
@@ -66,18 +66,18 @@ void CS::load(istream& in) {
 }
 
 string CS::getName() const {
-	return name
+	return name;
 
 }
 
 int CS::getTotalWS() const {
-	return totalWS
+	return totalWS;
 }
 
 int CS::getWorkingWS() const {
-	return workingWS
+	return workingWS;
 }
 
 string CS::getStationClass() const {
-	return stationClass
+	return stationClass;
 }

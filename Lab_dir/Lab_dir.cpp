@@ -22,10 +22,10 @@ int main()
     int choice;
 
     while (true) {
-        cout << "Лабораторная работа № 1 Симагин В.В. АА-25-07\n";
+        cout << "\nЛабораторная работа № 1 Симагин В.В. АА-25-07\n";
         cout << "1. Добавить Трубу\n";
         cout << "2. Добавить КС\n";
-        cout << "3. Просмотр всех оббектов\n";
+        cout << "3. Просмотр всех объектов\n";
         cout << "4. Редактировать трубу\n";
         cout << "5. Редактировать КС\n";
         cout << "6. Сохранить\n";
@@ -36,33 +36,39 @@ int main()
         while (!(cin >> choice)) {
             cin.clear();
             cin.ignore(10000, '\n');
-            cout << "Ошибка! Введите число: ";
+            cout << "\nОшибка! Введите число: ";
         }
 
         switch (choice) {
-        case 1:
+        case 1: {
             pipe.readConsole();
             PipeCreated = true;
             break;
-        case 2:
+        }
+        case 2: {
             cs.readConsole();
             CsCreated = true;
             break;
+        }
         case 3: {
             switch (PipeCreated) {
             case true:
                 pipe.printConsole();
+                break;
             case false:
-                cout << "Нет созданной трубы";
-                switch (CsCreated) {
-                case true:
-                    cs.printConsole();
-                case false:
-                    cout << "Нет созданной КС";
-                }
+                cout << "Нет созданной трубы\n";
+                break;
             }
+            switch (CsCreated) {
+            case true:
+                cs.printConsole();
+                break;
+            case false:
+                cout << "Нет созданной КС\n";
+                break;
+            }
+            break;
         }
-
         case 4: {
             if (PipeCreated) {
                 int locChoice;
@@ -185,9 +191,7 @@ int main()
 
 
     }
-
 }
-
 // Запуск программы: CTRL+F5 или меню "Отладка" > "Запуск без отладки"
 // Отладка программы: F5 или меню "Отладка" > "Запустить отладку"
 

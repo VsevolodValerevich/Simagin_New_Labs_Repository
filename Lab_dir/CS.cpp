@@ -26,14 +26,14 @@ void CS::readConsole() {
 	}
 
 	cout << "Введите класс станции: ";
-	cin >> name;
+	cin >> stationClass;
 }
 
 void CS::printConsole() const {
 	cout << "Информация о Компрессорной станции\n";
 	cout << "Общее количество цехов: " << totalWS << "\n";
 	cout << "Число работающих цехов: " << workingWS << "\n";
-	cout << "Класс станции: " << stationClass;
+	cout << "Класс станции: " << stationClass << "\n";
 }
 
 bool CS::startWS() {

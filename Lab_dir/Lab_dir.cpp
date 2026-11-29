@@ -57,7 +57,7 @@ int main()
                         cout << "Нет созданной КС";
 
                     case 4: { 
-                        if (isPipeCreated) { 
+                        if (PipeCreated) { 
                             int locChoice; 
                             cout << "1 - отправить в ремонт, 0 - вывести из ремонта: ";
 
@@ -78,7 +78,7 @@ int main()
                     }
 
                     case 5: { 
-                        if (isCsCreated) {
+                        if (CsCreated) {
                             int locChoice;
                             cout << "1 - запустить цех, 0 - остановить цех: ";
 
@@ -110,7 +110,61 @@ int main()
                             cout << "Нет созданной КС!\n";
                         }
                         break;
+
+                    case 6: { 
+                        string filename;
+                        cout << "Введите имя файла для сохранения (например, data.txt): ";
+                        cin >> filename;
+
+                        ofstream out(filename); 
+
+                        if (!out.is_open()) {
+                            cout << "Ошибка! Не удалось создать файл.\n";
+                            break; 
+                        }
+
+                       
+                        out << PipeCreated << " " << CsCreated << "\n";
+
+                        
+                        if (PipeCreated) pipe.save(out);
+                        if (CsCreated) cs.save(out);
+
+                        out.close(); 
+                        cout << "Данные успешно сохранены!\n";
+                        break;
                     }
+
+                    case 7: {
+                        string filename;
+                        cout << "Введите имя файла для загрузки: ";
+                        cin >> filename;
+
+                        ifstream in(filename); 
+
+                        if (!in.is_open()) {
+                            cout << "Ошибка! Файл не найден.\n";
+                            break; 
+                        }
+
+                        
+                        in >> PipeCreated >> CsCreated;
+
+                        
+                        if (PipeCreated) pipe.load(in);
+                        if (CsCreated) cs.load(in);
+
+                        in.close();
+                        cout << "Данные успешно загружены!\n";
+                        break;
+                    }
+
+                    case 0:
+                        cout << "Выход из программы. До свидания!\n";
+                        return 0; 
+                    }
+
+
              
 
 

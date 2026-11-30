@@ -7,8 +7,11 @@ using namespace std;
 Pipe::Pipe() : name("Unknown"), length(0.0), diameter(0.0), repairstat(false) {}
 
 void Pipe::readConsole() {
+
+	cin.ignore(10000, '\n');
+
 	cout << "¬ведите название трубы (километровую отметку): ";
-	cin >> name;
+	getline(cin, name);
 
 	cout << "¬ведите длину (км): ";
 	while (!(cin >> length) || length <= 0) {

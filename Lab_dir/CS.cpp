@@ -8,8 +8,11 @@ using namespace std;
 CS::CS() : name("Unknown"), totalWS(0), workingWS(0), stationClass("Unknown") {}
 
 void CS::readConsole() {
+
+	cin.ignore(10000, '\n');
+
 	cout << "Введите название Компрессорной станции: ";
-	cin >> name;
+	getline(cin, name);
 
 	cout << "Введите число цехов: ";
 	while (!(cin >> totalWS) || totalWS <= 0) {
@@ -26,7 +29,7 @@ void CS::readConsole() {
 	}
 
 	cout << "Введите класс станции: ";
-	cin >> stationClass;
+	getline(cin, stationClass);
 }
 
 void CS::printConsole() const {

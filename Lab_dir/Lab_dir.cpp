@@ -4,7 +4,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include <clocale>
+#include <windows.h>
 #include "Pipe.h"
 #include "CS.h"
 
@@ -12,7 +12,9 @@ using namespace std;
 
 int main()
 {
-    setlocale(LC_ALL, "Russian");
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+
     Pipe pipe;
     CS cs;
 

@@ -5,6 +5,7 @@
 #include <fstream>
 #include <string>
 #include <windows.h>
+#include <vector>
 #include "Pipe.h"
 #include "CS.h"
 
@@ -15,11 +16,11 @@ int main()
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
 
-    Pipe pipe;
-    CS cs;
+    vector<Pipe> pipes;
+    vector<CS> stations;
 
-    bool PipeCreated = false;
-    bool CsCreated = false;
+    int nextPipeId = 1;
+    int nextCsId = 1;
 
     int choice;
 
@@ -43,13 +44,21 @@ int main()
 
         switch (choice) {
         case 1: {
-            pipe.readConsole();
-            PipeCreated = true;
+            Pipe newPipe;
+            newPipe.setId(nextPipeId);
+            nextPipeId++;
+            newPipe.readConsole();
+            pipes.push_back(newPipe);
+            cout << "\nДобавлена труба, ID: " << newPipe.getId() << "\n";
             break;
         }
         case 2: {
-            cs.readConsole();
-            CsCreated = true;
+            CS newCS;
+            newCS.setId(nextCsId);
+            nextCsId++;
+            newCS.readConsole();
+            stations.push_back(newCS);
+            cout << "\nДобавлена КС, ID: " << newCS.getId() << "\n";
             break;
         }
         case 3: {

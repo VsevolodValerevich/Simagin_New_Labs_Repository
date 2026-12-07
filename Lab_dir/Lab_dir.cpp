@@ -84,24 +84,38 @@ int main()
             break;
         }
         case 4: {
-            if (PipeCreated) {
-                int locChoice;
-                cout << "1 - отправить в ремонт, 0 - вывести из ремонта: ";
-
-                while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
-                    cin.clear();
-                    cin.ignore(10000, '\n');
-                    cout << "Ошибка! Введите 1 или 0: ";
-                }
-
-                pipe.changeRep(locChoice == 1);
-                cout << "Статус трубы изменен!\n";
-
+            if (pipes.empty()) {
+                cout << "Нет созданных труб, создайте!\n";
+                break;
             }
-            else {
-                cout << "Нет созданной трубы!\n";
+
+            int searchId;
+            cout << "Введите ИН трубы для редактирования: ";
+            cin >> searchId;
+
+            bool found = false;
+
+            for (auto& p : pipes) {
+                if (p.getId() == searchId) {
+                    found == true;
+                    int locChoice;
+                    cout << "\nТруба найдена, что с ней делать?\n 1 - отправить в ремонт, 0 - вывести из ремонта: ";
+
+                    while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
+                        cin.clear();
+                        cin.ignore(1000; "\n");
+                        cout << "Неправильные входные данные, введите правильные";
+                    }
+                    p.changeRep(locChoice == 1);
+                    cout << "Статус трубы (ИН: " << p.getId() << ") изменен\n";
+                    break;
+                }
+            }
+            if (!found) {
+                cout << "Ошибка: Труба с ID " << searchId << " не найдена!\n";
             }
             break;
+
         }
 
         case 5: {

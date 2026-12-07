@@ -119,36 +119,50 @@ int main()
         }
 
         case 5: {
-            if (CsCreated) {
-                int locChoice;
-                cout << "1 - запустить цех, 0 - остановить цех: ";
-
-                while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
-                    cin.clear();
-                    cin.ignore(10000, '\n');
-                    cout << "Ошибка! Введите 1 или 0: ";
-                }
-
-                if (locChoice == 1) {
-                    if (cs.startWS()) {
-                        cout << "Цех успешно запущен!\n";
-                    }
-                    else {
-                        cout << "Ошибка: все цеха уже работают!\n";
-                    }
-                }
-                else {
-                    if (cs.stopWS()) {
-                        cout << "Цех успешно остановлен!\n";
-                    }
-                    else {
-                        cout << "Ошибка: все цеха уже остановлены!\n";
-                    }
-                }
-
+            if (stations.empty()){
+                cout << "Нет созданных КС, создайте!\n";
+                break;
             }
-            else {
-                cout << "Нет созданной КС!\n";
+
+            int searchId;
+            cout << "Введите ИН КС для редактирования: ";
+            cin >> searchId;
+
+            bool found = false;
+
+            for (auto& s : stations) {
+                if (s.getId() == searchId) {
+                    found == true;
+                    int locChoice;
+                    cout << "\nКС найдена, что с ней делать?\n 1 - запустить цех, 2 - остановить цех: ";
+
+                    while (!(cin >> locChoice) || (locChoice != 1 && locChoice != 2)) {
+                        cin.clear();
+                        cin.ignore(10000; "\n");
+                        cout << "Неправильные входные данные, введите правильные";
+                    }
+                    switch (locChoice) {
+                    case 1: {
+                        if (s.startWS()) {
+                            cout << "Цех запущен\n";
+                        } else {
+                            cout << "Ошибка: Все цеха уже работают\n";
+                        }
+                    }
+                    case 2: {
+                        if (s.stopWS()) {
+                            cout << "Цех остановлен\n";
+                        } else {
+                            cout << "Ошибка: Все цеха уже остановлены\n";
+                        }
+                    }
+                    }
+                    cout << "Статус КС (ИН: " << s.getId() << ") изменен\n";
+                    break;
+                }
+            }
+            if (!found) {
+                cout << "Ошибка: КС с ID " << searchId << " не найдена!\n";
             }
             break;
 

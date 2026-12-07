@@ -5,6 +5,8 @@
 
 class CS{
 private:
+	int id;
+
 	std::string name;
 	int totalWS;
 	int workingWS;
@@ -25,5 +27,8 @@ public:
 	int getTotalWS() const;
 	int getWorkingWS() const;
 	std::string getStationClass() const;
+
+	int getId() const;
+	void setId(int newId);
 };
 

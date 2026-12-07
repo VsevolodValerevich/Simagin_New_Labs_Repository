@@ -7,6 +7,7 @@
 class Pipe
 {
 private:
+	int id;
 	std::string name;
 	double length;
 	double diameter;
@@ -26,6 +27,9 @@ public:
 	double getLength() const;
 	double getDiameter() const;
 	bool getRepstat() const;
+
+	int getId() const;
+	void setId(int newId);
 };
 
 

@@ -89,13 +89,13 @@ int main()
 
             for (auto& p : pipes) {
                 if (p.getId() == searchId) {
-                    found == true;
+                    found = true;
                     int locChoice;
                     cout << "\nТруба найдена, что с ней делать?\n 1 - отправить в ремонт, 0 - вывести из ремонта: ";
 
                     while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
                         cin.clear();
-                        cin.ignore(1000; "\n");
+                        cin.ignore(1000, "\n");
                         cout << "Неправильные входные данные, введите правильные";
                     }
                     p.changeRep(locChoice == 1);
@@ -111,7 +111,7 @@ int main()
         }
 
         case 5: {
-            if (stations.empty()){
+            if (stations.empty()) {
                 cout << "Нет созданных КС, создайте!\n";
                 break;
             }
@@ -137,14 +137,16 @@ int main()
                     case 1: {
                         if (s.startWS()) {
                             cout << "Цех запущен\n";
-                        } else {
+                        }
+                        else {
                             cout << "Ошибка: Все цеха уже работают\n";
                         }
                     }
                     case 2: {
                         if (s.stopWS()) {
                             cout << "Цех остановлен\n";
-                        } else {
+                        }
+                        else {
                             cout << "Ошибка: Все цеха уже остановлены\n";
                         }
                     }
@@ -157,7 +159,7 @@ int main()
                 cout << "Ошибка: КС с ID " << searchId << " не найдена!\n";
             }
             break;
-
+        }
         case 6: {
             string filename;
             cout << "Введите имя файла для сохранения (например, data.txt): ";

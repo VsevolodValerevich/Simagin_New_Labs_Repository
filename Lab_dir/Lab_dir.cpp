@@ -31,7 +31,7 @@ int main()
     int nextCsId = 1;
 
     int choice;
-
+    logAction("--- Запуск программы ---");
     while (true) {
         cout << "\nЛабораторная работа № 1 Симагин В.В. АА-25-07\n";
         cout << "1. Добавить Трубу\n";
@@ -58,6 +58,7 @@ int main()
             newPipe.readConsole();
             pipes.push_back(newPipe);
             cout << "\nДобавлена труба, ID: " << newPipe.getId() << "\n";
+            logAction("Добавлена труба, ID: " + to_string(newPipe.getId()));
             break;
         }
         case 2: {
@@ -67,6 +68,7 @@ int main()
             newCS.readConsole();
             stations.push_back(newCS);
             cout << "\nДобавлена КС, ID: " << newCS.getId() << "\n";
+            logAction("Добавлена КС, ID: " + to_string(newCS.getId()));
             break;
         }
         case 3: {
@@ -113,6 +115,7 @@ int main()
                     }
                     p.changeRep(locChoice == 1);
                     cout << "Статус трубы (ИН: " << p.getId() << ") изменен\n";
+                    logAction("Изменен статус трубы ID: " + to_string(p.getId()));
                     break;
                 }
             }
@@ -165,6 +168,7 @@ int main()
                     }
                     }
                     cout << "Статус КС (ИН: " << s.getId() << ") изменен\n";
+                    logAction("Изменено количество работающих цехов КС ID: " + to_string(s.getId()));
                     break;
                 }
             }
@@ -197,6 +201,7 @@ int main()
 
             out.close();
             cout << "Данные успешно сохранены! Труб: " << pipes.size() << ", КС: " << stations.size() << "\n";
+            logAction("Сохранение данных в файл: " + filename);
             break;
         }
 
@@ -240,7 +245,13 @@ int main()
 
             in.close();
             cout << "Данные успешно загружены! Загружено труб: " << pipesCount << ", КС: " << stationsCount << "\n";
+            logAction("Загрузка данных из файла: " + filename);
             break;
+        }
+        case 0: {
+            cout << "Выход из программы";
+            logAction("--- Выход из программы ---");
+            return 0;
         }
 
 

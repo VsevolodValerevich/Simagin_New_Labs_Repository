@@ -195,7 +195,7 @@ int main()
         case 7: {
             string filename;
             cout << "Введите имя файла для загрузки: ";
-            getline(cin, filename);
+            cin >> filename;
 
             ifstream in(filename);
 
@@ -204,21 +204,35 @@ int main()
                 break;
             }
 
+            pipes.clear();
+            stations.clear();
 
-            in >> PipeCreated >> CsCreated;
+            int pipesCount, stationsCount;
+            in >> pipesCount >> stationsCount;
 
+            for (int i = 0; i < pipesCount; ++i) {
+                Pipe p;
+                p.load(in);
+                pipes.push_back(p);
 
-            if (PipeCreated) pipe.load(in);
-            if (CsCreated) cs.load(in);
+                if (p.getId() >= nextPipeId) {
+                    nextPipeId = p.getId() + 1;
+                }
+            }
+
+            for (int i = 0; i < stationsCount; ++i) {
+                CS s;
+                s.load(in);
+                stations.push_back(s);
+
+                if (s.getId() >= nextCsId) {
+                    nextCsId = s.getId() + 1;
+                }
+            }
 
             in.close();
-            cout << "Данные успешно загружены!\n";
+            cout << "Данные успешно загружены! Загружено труб: " << pipesCount << ", КС: " << stationsCount << "\n";
             break;
-        }
-
-        case 0:
-            cout << "Выход из программы. До свидания!\n";
-            return 0;
         }
 
 

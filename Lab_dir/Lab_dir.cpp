@@ -11,6 +11,14 @@
 
 using namespace std;
 
+void logAction(const string& action) {
+    ofstream log("log.txt", ios::app);
+    if (log.is_open()) {
+        log << action << "/n";
+        log.close();
+    }
+}
+
 int main()
 {
     SetConsoleCP(1251);

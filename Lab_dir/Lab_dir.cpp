@@ -170,22 +170,25 @@ int main()
             cout << "Введите имя файла для сохранения (например, data.txt): ";
             cin >> filename;
 
-            ofstream out(filename);
+            ofstream out(filename); 
 
             if (!out.is_open()) {
                 cout << "Ошибка! Не удалось создать файл.\n";
                 break;
             }
 
+            out << pipes.size() << " " << stations.size() << "\n";
 
-            out << PipeCreated << " " << CsCreated << "\n";
+            for (auto& p : pipes) {
+                p.save(out);
+            }
 
-
-            if (PipeCreated) pipe.save(out);
-            if (CsCreated) cs.save(out);
+            for (auto& s : stations) {
+                s.save(out);
+            }
 
             out.close();
-            cout << "Данные успешно сохранены!\n";
+            cout << "Данные успешно сохранены! Труб: " << pipes.size() << ", КС: " << stations.size() << "\n";
             break;
         }
 

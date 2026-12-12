@@ -61,11 +61,11 @@ bool CS::stopWS() {
 }
 
 void CS::save(ostream& out) const {
-	out << name << " " << totalWS << " " << workingWS << " " << stationClass << "\n";
+	out << id << "" << name << " " << totalWS << " " << workingWS << " " << stationClass << "\n";
 }
 
 void CS::load(istream& in) {
-	in >> name >> totalWS >> workingWS >> stationClass;
+	in >> id >> name >> totalWS >> workingWS >> stationClass;
 }
 
 string CS::getName() const {

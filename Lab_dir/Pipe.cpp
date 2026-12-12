@@ -50,11 +50,11 @@ void Pipe::changeRep(bool status) {
 }
 
 void Pipe::save(ostream& out) const {
-	out << name << " " << length << " " << diameter << " " << repairstat << "\n";
+	out << id << "" << name << " " << length << " " << diameter << " " << repairstat << "\n";
 }
 
 void Pipe::load(istream& in) {
-	in >> name >> length >> diameter >> repairstat;
+	in >> id >> name >> length >> diameter >> repairstat;
 }
 
 string Pipe::getName() const {

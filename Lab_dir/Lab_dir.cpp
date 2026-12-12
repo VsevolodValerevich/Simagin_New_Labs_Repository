@@ -62,16 +62,21 @@ int main()
             break;
         }
         case 3: {
-            if (pipes.empty()) {
-                cout << "\nНет созданных труб.\n";
+            if (pipes.empty() && stations.empty()) {
+                cout << "\nНет созданных объектов.\n";
+                break;
             }
-            switch (CsCreated) {
-            case true:
-                cs.printConsole();
-                break;
-            case false:
-                cout << "Нет созданной КС\n";
-                break;
+
+            cout << "\n--- ТРУБЫ ---\n";
+            if (pipes.empty()) cout << "Труб нет.\n";
+            for (auto& p : pipes) {
+                p.printConsole(); 
+            }
+
+            cout << "\n--- КС ---\n";
+            if (stations.empty()) cout << "КС нет.\n";
+            for (auto& s : stations) {
+                s.printConsole(); 
             }
             break;
         }

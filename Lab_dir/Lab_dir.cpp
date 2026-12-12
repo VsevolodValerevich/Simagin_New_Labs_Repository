@@ -65,21 +65,13 @@ int main()
             if (pipes.empty()) {
                 cout << "\nНет созданных труб.\n";
             }
-            else {
-                cout << "\n--- СПИСОК ТРУБ ---\n";
-                for (const auto& p : pipes) {
-                    p.printConsole();
-                }
-            }
-
-            if (stations.empty()) {
-                cout << "\nНет созданных КС.\n";
-            }
-            else {
-                cout << "\n--- СПИСОК КС ---\n";
-                for (const auto& s : stations) {
-                    s.printConsole();
-                }
+            switch (CsCreated) {
+            case true:
+                cs.printConsole();
+                break;
+            case false:
+                cout << "Нет созданной КС\n";
+                break;
             }
             break;
         }
@@ -193,7 +185,7 @@ int main()
         case 7: {
             string filename;
             cout << "Введите имя файла для загрузки: ";
-            cin >> filename;
+            getline(cin, filename);
 
             ifstream in(filename);
 

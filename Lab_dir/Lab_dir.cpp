@@ -142,18 +142,18 @@ int main()
                     case 1: {
                         if (s.startWS()) {
                             cout << "Цех запущен\n";
-                        }
+                        }break;
                         else {
                             cout << "Ошибка: Все цеха уже работают\n";
-                        }
+                        }break;
                     }
                     case 2: {
                         if (s.stopWS()) {
                             cout << "Цех остановлен\n";
-                        }
+                        }break;
                         else {
                             cout << "Ошибка: Все цеха уже остановлены\n";
-                        }
+                        }break;
                     }
                     }
                     cout << "Статус КС (ИН: " << s.getId() << ") изменен\n";

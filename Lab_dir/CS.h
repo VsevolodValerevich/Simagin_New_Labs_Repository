@@ -30,5 +30,7 @@ public:
 
 	int getId() const;
 	void setId(int newId);
+
+	double getIdlePercentage() const;
 };
 

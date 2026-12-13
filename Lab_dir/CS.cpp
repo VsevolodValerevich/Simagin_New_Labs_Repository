@@ -77,3 +77,8 @@ int CS::getWorkingWS() const {
 string CS::getStationClass() const {
 	return stationClass;
 }
+
+double CS::getIdlePercentage() const {
+	if (totalWS == 0) return 0.0; 
+	return ((totalWS - workingWS) * 100.0) / totalWS;
+}

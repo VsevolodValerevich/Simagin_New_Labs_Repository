@@ -47,7 +47,7 @@ Pipe& SelectPipe(vector<Pipe>& pipes) {
 
 void EditPipe(Pipe& p) {
     cout << "1 - отправить в ремонт, 0 - вывести из ремонта: ";
-    locChoice = GetCorrectNumber(0, 1);
+    int locChoice = GetCorrectNumber(0, 1);
     p.changeRep(locChoice = 1);
     cout << "Статус трубы изменен!\n";
     logAction("Изменен статус трубы ID: " + to_string(p.getId()));
@@ -62,7 +62,7 @@ CS& SelectCs(vector<CS>& stations) {
             return s;
         }
     }
-    throw runtime_error("КС с таким ИН не найдена")
+    throw runtime_error("КС с таким ИН не найдена");
 }
 
 void EditCS(CS& s) {
@@ -91,9 +91,55 @@ void EditCS(CS& s) {
     logAction("Изменено количество рабочих цехов КС ID: " + to_string(s.getId()));
 }
 
+vector<int> FindPipes(const vector<Pipe>& pipes) {
+    vector<int> foundIds;
+    cout << "\n1. Поиск по названию\n2. Поиск по статусу ремонта\nВыбор: ";
+    int type = GetCorrectNumber(1, 2);
+
+    if (type == 1) {
+        string name;
+        cout << "Введите название: ";
+        cin.ignore(10000, '\n'); 
+        getline(cin, name);
+        for (auto& p : pipes) {
+            if (p.getName() == name) foundIds.push_back(p.getId());
+        }
+    }
+    else {
+        cout << "1 - в ремонте, 0 - работает: ";
+        int status = GetCorrectNumber(0, 1);
+        for (auto& p : pipes) {
+            if (p.getRepstat() == (status == 1)) foundIds.push_back(p.getId());
+        }
+    }
+    return foundIds;
 }
-int main()
-{
+
+vector<int> FindCS(const vector<CS>& stations) {
+    vector<int> foundIds;
+    cout << "\n1. Поиск по названию\n2. Поиск по проценту незадействованных цехов\nВыбор: ";
+    int type = GetCorrectNumber(1, 2);
+
+    if (type == 1) {
+        string name;
+        cout << "Введите название: ";
+        cin.ignore(10000, '\n');
+        getline(cin, name);
+        for (auto& s : stations) {
+            if (s.getName() == name) foundIds.push_back(s.getId());
+        }
+    }
+    else {
+        cout << "Введите минимальный процент незадействованных цехов: ";
+        double minPercent = GetCorrectNumber(0.0, 100.0); 
+        for (auto& s : stations) {
+            if (s.getIdlePercentage() >= minPercent) foundIds.push_back(s.getId());
+        }
+    }
+    return foundIds;
+}
+
+int main() {
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
 
@@ -167,7 +213,7 @@ int main()
                 break;
             }
             try {
-                EditCS(SelectCS(stations));
+                EditCS(SelectCs(stations));
             }
             catch (const exception& e) {
                 cout << "Ошибка: " << e.what() << "\n";

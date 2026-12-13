@@ -59,3 +59,11 @@ double Pipe::getDiameter() const {
 bool Pipe::getRepstat() const {
 	return repairstat;
 }
+
+int Pipe::getId() const {
+	return id;
+}
+
+void Pipe::setId(int newId) {
+	id = newId;
+}

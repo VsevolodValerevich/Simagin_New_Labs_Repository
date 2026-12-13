@@ -82,3 +82,11 @@ double CS::getIdlePercentage() const {
 	if (totalWS == 0) return 0.0; 
 	return ((totalWS - workingWS) * 100.0) / totalWS;
 }
+
+int CS::getId() const {
+	return id;
+}
+
+void CS::setId(int newId) {
+	id = newId;
+}

@@ -33,8 +33,28 @@ void logAction(const string& action) {
     }
 }
 
+Pipe& SelectPipe(vector<Pipe>& pipes) {
+    cout << "Введите ИН трубы: ";
+    int id = GetCorrectNumber(1);
+
+    for (auto& p : pipes) {
+        if (p.getId() == id) {
+            return p;
+        }
+    }
+    throw runtime_error("Труба с таким ИН не найдена");
+}
+
+void EditPipe(Pipe& p) {
+    cout << "1 - отправить в ремонт, 0 - вывести из ремонта: ";
+    locChoice = GetCorrectNumber(0, 1);
+    p.changeRep(locChoice = 1);
+    cout << "Статус трубы изменен!\n";
+    logAction("Изменен статус трубы ID: " + to_string(p.getId()));
 
 
+
+}
 
 int main()
 {
@@ -95,35 +115,14 @@ int main()
             break;
         }
         case 4: {
-            if (pipes.empty()) {
-                cout << "Нет созданных труб, создайте!\n";
-                break;
+            if (pipes.empty()) { cout << "Нет труб!\n"; break; }
+            try {
+                EditPipe(SelectPipe(pipes));
             }
-
-            int searchId;
-            cout << "Введите ИН трубы для редактирования: ";
-            cin >> searchId;
-
-            bool found = false;
-
-            for (auto& p : pipes) {
-                if (p.getId() == searchId) {
-                    found = true;
-                    int locChoice;
-                    cout << "\nТруба найдена, что с ней делать?\n 1 - отправить в ремонт, 0 - вывести из ремонта: ";
-
-                    locChoice = GetCorrectNumber(0, 1);
-                    p.changeRep(locChoice == 1);
-                    cout << "Статус трубы (ИН: " << p.getId() << ") изменен\n";
-                    logAction("Изменен статус трубы ID: " + to_string(p.getId()));
-                    break;
-                }
-            }
-            if (!found) {
-                cout << "Ошибка: Труба с ID " << searchId << " не найдена!\n";
+            catch (const exception& e) {
+                cout << "Ошибка: " << e.what() << "\n";
             }
             break;
-
         }
 
         case 5: {

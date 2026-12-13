@@ -51,11 +51,47 @@ void EditPipe(Pipe& p) {
     p.changeRep(locChoice = 1);
     cout << "Статус трубы изменен!\n";
     logAction("Изменен статус трубы ID: " + to_string(p.getId()));
-
-
-
 }
 
+CS& SelectCs(vector<CS>& stations) {
+    cout << "Введите ИН КС: ";
+    int id = GetCorrectNumber(1);
+
+    for (auto& s : stations) {
+        if (s.getId() == id) {
+            return s;
+        }
+    }
+    throw runtime_error("КС с таким ИН не найдена")
+}
+
+void EditCS(CS& s) {
+    cout << "\nРедактирование КС (ID: " << s.getId() << ")\n";
+    cout << "1 - запустить цех, 2 - остановить цех\n";
+    cout << "Выбор: ";
+
+    int action = GetCorrectNumber(1, 2); 
+
+    if (action == 1) {
+        if (s.startWS()) {
+            cout << "Цех успешно запущен!\n";
+        }
+        else {
+            cout << "Ошибка: все цеха уже работают!\n";
+        }
+    }
+    else if (action == 2) {
+        if (s.stopWS()) {
+            cout << "Цех успешно остановлен!\n";
+        }
+        else {
+            cout << "Ошибка: все цеха уже остановлены!\n";
+        }
+    }
+    logAction("Изменено количество рабочих цехов КС ID: " + to_string(s.getId()));
+}
+
+}
 int main()
 {
     SetConsoleCP(1251);
@@ -127,48 +163,14 @@ int main()
 
         case 5: {
             if (stations.empty()) {
-                cout << "Нет созданных КС, создайте!\n";
+                cout << "Нет созданных КС!\n";
                 break;
             }
-
-            int searchId;
-            cout << "Введите ИН КС для редактирования: ";
-            cin >> searchId;
-
-            bool found = false;
-
-            for (auto& s : stations) {
-                if (s.getId() == searchId) {
-                    found == true;
-                    int locChoice;
-                    cout << "\nКС найдена, что с ней делать?\n 1 - запустить цех, 2 - остановить цех: ";
-
-                    locChoice = GetCorrectNumber(0, 1);
-                    switch (locChoice) {
-                    case 1: {
-                        if (s.startWS()) {
-                            cout << "Цех запущен\n";
-                        }break;
-                        else {
-                            cout << "Ошибка: Все цеха уже работают\n";
-                        }break;
-                    }
-                    case 2: {
-                        if (s.stopWS()) {
-                            cout << "Цех остановлен\n";
-                        }break;
-                        else {
-                            cout << "Ошибка: Все цеха уже остановлены\n";
-                        }break;
-                    }
-                    }
-                    cout << "Статус КС (ИН: " << s.getId() << ") изменен\n";
-                    logAction("Изменено количество работающих цехов КС ID: " + to_string(s.getId()));
-                    break;
-                }
+            try {
+                EditCS(SelectCS(stations));
             }
-            if (!found) {
-                cout << "Ошибка: КС с ID " << searchId << " не найдена!\n";
+            catch (const exception& e) {
+                cout << "Ошибка: " << e.what() << "\n";
             }
             break;
         }

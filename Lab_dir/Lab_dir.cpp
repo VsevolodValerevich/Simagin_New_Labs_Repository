@@ -345,6 +345,47 @@ int main() {
             logAction("Загрузка данных из файла: " + filename);
             break;
         }
+        case 8: {
+            if (pipes.empty()) { cout << "Нет труб!\n"; break; }
+            vector<int> found = FindPipes(pipes);
+
+            if (found.empty()) {
+                cout << "Ничего не найдено.\n";
+            }
+            else {
+                cout << "Найдено труб: " << found.size() << "\n";
+                for (int id : found) {
+                    for (auto& p : pipes) {
+                        if (p.getId() == id) p.printConsole();
+                    }
+                }
+            }
+            break;
+        }
+
+        case 9: {
+            if (stations.empty()) { cout << "Нет КС!\n"; break; }
+            vector<int> found = FindCS(stations);
+
+            if (found.empty()) {
+                cout << "Ничего не найдено.\n";
+            }
+            else {
+                cout << "Найдено КС: " << found.size() << "\n";
+                for (int id : found) {
+                    for (auto& s : stations) {
+                        if (s.getId() == id) s.printConsole();
+                    }
+                }
+            }
+            break;
+        }
+
+        case 10: {
+            if (pipes.empty()) { cout << "Нет труб!\n"; break; }
+            BatchEditPipes(pipes);
+            break;
+        }
         case 0: {
             cout << "Выход из программы";
             logAction("--- Выход из программы ---");

@@ -8,6 +8,7 @@
 #include <vector>
 #include "Pipe.h"
 #include "CS.h"
+#include "utils.h"
 
 using namespace std;
 
@@ -110,11 +111,7 @@ int main()
                     int locChoice;
                     cout << "\nТруба найдена, что с ней делать?\n 1 - отправить в ремонт, 0 - вывести из ремонта: ";
 
-                    while (!(cin >> locChoice) || (locChoice != 0 && locChoice != 1)) {
-                        cin.clear();
-                        cin.ignore(1000, "\n");
-                        cout << "Неправильные входные данные, введите правильные";
-                    }
+                    locChoice = GetCorrectNumber(0, 1);
                     p.changeRep(locChoice == 1);
                     cout << "Статус трубы (ИН: " << p.getId() << ") изменен\n";
                     logAction("Изменен статус трубы ID: " + to_string(p.getId()));
@@ -146,11 +143,7 @@ int main()
                     int locChoice;
                     cout << "\nКС найдена, что с ней делать?\n 1 - запустить цех, 2 - остановить цех: ";
 
-                    while (!(cin >> locChoice) || (locChoice != 1 && locChoice != 2)) {
-                        cin.clear();
-                        cin.ignore(10000; "\n");
-                        cout << "Неправильные входные данные, введите правильные";
-                    }
+                    locChoice = GetCorrectNumber(0, 1);
                     switch (locChoice) {
                     case 1: {
                         if (s.startWS()) {

@@ -12,6 +12,19 @@
 
 using namespace std;
 
+void printMenu() {
+    cout << "\nЛабораторная работа № 1 Симагин В.В. АА-25-07\n";
+    cout << "1. Добавить Трубу\n";
+    cout << "2. Добавить КС\n";
+    cout << "3. Просмотр всех объектов\n";
+    cout << "4. Редактировать трубу\n";
+    cout << "5. Редактировать КС\n";
+    cout << "6. Сохранить\n";
+    cout << "7. Загрузить\n";
+    cout << "0. Выход\n";
+    cout << "Выбор: ";
+}
+
 void logAction(const string& action) {
     ofstream log("log.txt", ios::app);
     if (log.is_open()) {
@@ -19,6 +32,7 @@ void logAction(const string& action) {
         log.close();
     }
 }
+
 
 
 
@@ -36,16 +50,8 @@ int main()
     int choice;
     logAction("--- Запуск программы ---");
     while (true) {
-        cout << "\nЛабораторная работа № 1 Симагин В.В. АА-25-07\n";
-        cout << "1. Добавить Трубу\n";
-        cout << "2. Добавить КС\n";
-        cout << "3. Просмотр всех объектов\n";
-        cout << "4. Редактировать трубу\n";
-        cout << "5. Редактировать КС\n";
-        cout << "6. Сохранить\n";
-        cout << "7. Загрузить\n";
-        cout << "0. Выход\n";
-        cout << "Выбор: ";
+
+        printMenu();
 
         while (!(cin >> choice)) {
             cin.clear();

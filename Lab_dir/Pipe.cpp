@@ -14,27 +14,14 @@ void Pipe::readConsole() {
 	getline(cin, name);
 
 	cout << "Введите длину (км): ";
-	while (!(cin >> length) || length <= 0) {
-		cin.clear();
-		cin.ignore(1000, '\n');
-		cout << "Неправильный тип данных, напишите правильный";
-	}
+	length = GetCorrectNumber(0.1);
 
 	cout << "Введите диаметр (мм): ";
-	while (!(cin >> diameter) || diameter <= 0) {
-		cin.clear();
-		cin.ignore(1000, '\n');
-		cout << "Неправильный тип данных, напишите правильный";
-	}
+	diameter = GetCorrectNumber(0.1);
 
 	int repInput;
 	cout << "Труба в ремонте? (1 - Да, 0 - Нет): ";
-	while (!(cin >> repInput) || (repInput != 0 && repInput != 1)) {
-		cin.clear();
-		cin.ignore(1000, '\n');
-		cout << "Неправильный тип данных, напишите правильный";
-	}
-	repairstat = (repInput == 1);
+	repInput = GetCorrectNumber(0, 1);
 }
 
 void Pipe::printConsole() const {

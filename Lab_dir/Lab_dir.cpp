@@ -21,6 +21,9 @@ void printMenu() {
     cout << "5. Редактировать КС\n";
     cout << "6. Сохранить\n";
     cout << "7. Загрузить\n";
+    cout << "8. Загрузить\n";
+    cout << "9. Загрузить\n";
+    cout << "10. Загрузить\n";
     cout << "0. Выход\n";
     cout << "Выбор: ";
 }
@@ -137,6 +140,57 @@ vector<int> FindCS(const vector<CS>& stations) {
         }
     }
     return foundIds;
+}
+
+void BatchEditPipes(vector<Pipe>& pipes) {
+    vector<int> found = FindPipes(pipes);
+
+    if (found.empty()) {
+        cout << "Ничего не найдено.\n";
+        return;
+    }
+
+    cout << "\nНайдено труб: " << found.size() << "\n";
+    cout << "ID найденных труб: ";
+    for (int id : found) cout << id << " ";
+    cout << "\n";
+
+    cout << "\nЧто сделать с найденными?\n";
+    cout << "1. Отправить ВСЕ в ремонт\n";
+    cout << "2. Вывести ВСЕ из ремонта\n";
+    cout << "3. УДАЛИТЬ ВСЕ найденные\n";
+    cout << "Выбор: ";
+    int action = GetCorrectNumber(1, 3);
+
+    if (action == 1 || action == 2) {
+        bool repStatus = (action == 1);
+        for (int id : found) {
+            for (auto& p : pipes) {
+                if (p.getId() == id) {
+                    p.changeRep(repStatus);
+                }
+            }
+        }
+        cout << "Статусы изменены!\n";
+        logAction("Пакетное изменение статуса труб");
+    }
+    else if (action == 3) {
+        for (auto it = pipes.begin(); it != pipes.end(); ) {
+            bool isFound = false;
+            for (int id : found) {
+                if (it->getId() == id) { isFound = true; break; }
+            }
+
+            if (isFound) {
+                it = pipes.erase(it);
+            }
+            else {
+                ++it;
+            }
+        }
+        cout << "Найденные трубы удалены!\n";
+        logAction("Пакетное удаление труб");
+    }
 }
 
 int main() {

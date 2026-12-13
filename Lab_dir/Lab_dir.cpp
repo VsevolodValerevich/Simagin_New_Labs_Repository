@@ -19,6 +19,8 @@ void logAction(const string& action) {
     }
 }
 
+
+
 int main()
 {
     SetConsoleCP(1251);

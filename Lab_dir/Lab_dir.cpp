@@ -52,12 +52,7 @@ int main()
     while (true) {
 
         printMenu();
-
-        while (!(cin >> choice)) {
-            cin.clear();
-            cin.ignore(10000, '\n');
-            cout << "\nОшибка! Введите число: ";
-        }
+        choice = GetCorrectNumber(1, 10);
 
         switch (choice) {
         case 1: {

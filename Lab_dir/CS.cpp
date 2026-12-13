@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <string>
+#include "utils.h"
 
 using namespace std;
 
@@ -15,18 +16,10 @@ void CS::readConsole() {
 	getline(cin, name);
 
 	cout << "Введите число цехов: ";
-	while (!(cin >> totalWS) || totalWS <= 0) {
-		cin.clear();
-		cin.ignore(1000, '\n');
-		cout << "Неправильный тип данных, напишите правильный";
-	}
+	totalWS = GetCorrectNumber(1);
 
 	cout << "Введите число работающих цехов: ";
-	while (!(cin >> workingWS) || workingWS < 0) {
-		cin.clear();
-		cin.ignore(1000, '\n');
-		cout << "Неправильный тип данных, напишите правильный";
-	}
+	workingWS = GetCorrectNumber(0);
 
 	cout << "Введите класс станции: ";
 	getline(cin, stationClass);

@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-int GetCorrectNumber(int main, int max) {
+int GetCorrectNumber(int min, int max) {
 	int x;
 	while (!(cin >> x) || x < min || x > max) {
 		cin.clear();
@@ -11,4 +11,8 @@ int GetCorrectNumber(int main, int max) {
 
 	}
 	return x;
+}
+
+int GetCorrectNumber(int min) {
+	return GetCorrectNumber(min, 999999999);
 }

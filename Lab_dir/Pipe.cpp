@@ -1,7 +1,7 @@
 #include "Pipe.h"
 #include <iostream>
 #include <string>
-
+#include "utils.h"
 using namespace std;
 
 Pipe::Pipe() : name("Unknown"), length(0.0), diameter(0.0), repairstat(false) {}

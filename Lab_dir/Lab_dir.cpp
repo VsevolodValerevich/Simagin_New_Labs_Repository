@@ -5,6 +5,7 @@
 #include <fstream>
 #include <string>
 #include <windows.h>
+#include <unordered_map>
 #include <vector>
 #include "Pipe.h"
 #include "CS.h"
@@ -36,14 +37,13 @@ void logAction(const string& action) {
     }
 }
 
-Pipe& SelectPipe(vector<Pipe>& pipes) {
+Pipe& SelectPipe(unordered_map<int, Pipe>& pipes) {
     cout << "Введите ИН трубы: ";
     int id = GetCorrectNumber(1);
 
-    for (auto& p : pipes) {
-        if (p.getId() == id) {
-            return p;
-        }
+    auto it = pipes.find(id);
+    if (it != pipes.end()) {
+        return it->second;
     }
     throw runtime_error("Труба с таким ИН не найдена");
 }
@@ -56,14 +56,13 @@ void EditPipe(Pipe& p) {
     logAction("Изменен статус трубы ID: " + to_string(p.getId()));
 }
 
-CS& SelectCs(vector<CS>& stations) {
+CS& SelectCs(unordered_map<int, CS>& stations) {
     cout << "Введите ИН КС: ";
     int id = GetCorrectNumber(1);
 
-    for (auto& s : stations) {
-        if (s.getId() == id) {
-            return s;
-        }
+    auto it = stations.find(id);
+    if (it != id.end()) {
+        return it->second;
     }
     throw runtime_error("КС с таким ИН не найдена");
 }
@@ -94,7 +93,7 @@ void EditCS(CS& s) {
     logAction("Изменено количество рабочих цехов КС ID: " + to_string(s.getId()));
 }
 
-vector<int> FindPipes(const vector<Pipe>& pipes) {
+vector<int> FindPipes(const unordered_map<int, Pipe>& pipes) {
     vector<int> foundIds;
     cout << "\n1. Поиск по названию\n2. Поиск по статусу ремонта\nВыбор: ";
     int type = GetCorrectNumber(1, 2);
@@ -104,15 +103,15 @@ vector<int> FindPipes(const vector<Pipe>& pipes) {
         cout << "Введите название: ";
         cin.ignore(10000, '\n'); 
         getline(cin, name);
-        for (auto& p : pipes) {
-            if (p.getName() == name) foundIds.push_back(p.getId());
+        for (auto& [id, p] : pipes) {
+            if (p.getName() == name) foundIds.push_back(id);
         }
     }
     else {
         cout << "1 - в ремонте, 0 - работает: ";
         int status = GetCorrectNumber(0, 1);
-        for (auto& p : pipes) {
-            if (p.getRepstat() == (status == 1)) foundIds.push_back(p.getId());
+        for (auto& [id, p] : pipes) {
+            if (p.getRepstat() == (status == 1)) foundIds.push_back(id);
         }
     }
     return foundIds;
@@ -128,21 +127,21 @@ vector<int> FindCS(const vector<CS>& stations) {
         cout << "Введите название: ";
         cin.ignore(10000, '\n');
         getline(cin, name);
-        for (auto& s : stations) {
-            if (s.getName() == name) foundIds.push_back(s.getId());
+        for (auto& [id, s] : stations) {
+            if (s.getName() == name) foundIds.push_back(id);
         }
     }
     else {
         cout << "Введите минимальный процент незадействованных цехов: ";
         double minPercent = GetCorrectNumber(0.0, 100.0); 
-        for (auto& s : stations) {
-            if (s.getIdlePercentage() >= minPercent) foundIds.push_back(s.getId());
+        for (auto& [id, s] : stations) {
+            if (s.getIdlePercentage() >= minPercent) foundIds.push_back(id);
         }
     }
     return foundIds;
 }
 
-void BatchEditPipes(vector<Pipe>& pipes) {
+void BatchEditPipes(unordered_map<int, Pipe>& pipes) {
     vector<int> found = FindPipes(pipes);
 
     if (found.empty()) {
@@ -155,41 +154,65 @@ void BatchEditPipes(vector<Pipe>& pipes) {
     for (int id : found) cout << id << " ";
     cout << "\n";
 
-    cout << "\nЧто сделать с найденными?\n";
-    cout << "1. Отправить ВСЕ в ремонт\n";
-    cout << "2. Вывести ВСЕ из ремонта\n";
-    cout << "3. УДАЛИТЬ ВСЕ найденные\n";
-    cout << "Выбор: ";
+    cout << "\nПрименить действие:\n";
+    cout << "1 - ко ВСЕМ найденным\n";
+    cout << "2 - выбрать конкретные ID из найденных\n";
+    int scope = GetCorrectNumber(1, 2);
+
+    vector<int> targetIds;
+
+    if (scope == 1) {
+        targetIds = found;
+    }
+    else {
+        cout << "Введите ID из списка выше (0 - закончить ввод):\n";
+        while (true) {
+            int id = GetCorrectNumber(0);
+            if (id == 0) break;
+
+            bool inFound = false;
+            for (int f : found) {
+                if (f == id) { inFound = true; break; }
+            }
+
+            if (!inFound) {
+                cout << "ID " << id << " не входит в список найденных! Попробуйте снова: ";
+            }
+            else if (pipes.count(id) == 0) {
+                cout << "Трубы с ID " << id << " не существует!\n";
+            }
+            else {
+                targetIds.push_back(id);
+                cout << "ID " << id << " добавлен. Введите следующий (0 - конец): ";
+            }
+        }
+    }
+
+    if (targetIds.empty()) {
+        cout << "Ничего не выбрано для редактирования.\n";
+        return;
+    }
+
+    cout << "\nЧто сделать с выбранными (" << targetIds.size() << " шт.)?\n";
+    cout << "1. Отправить в ремонт\n";
+    cout << "2. Вывести из ремонта\n";
+    cout << "3. Удалить\n";
     int action = GetCorrectNumber(1, 3);
 
     if (action == 1 || action == 2) {
         bool repStatus = (action == 1);
-        for (int id : found) {
-            for (auto& p : pipes) {
-                if (p.getId() == id) {
-                    p.changeRep(repStatus);
-                }
-            }
+        for (int id : targetIds) {
+            pipes.at(id).changeRep(repStatus);
         }
-        cout << "Статусы изменены!\n";
-        logAction("Пакетное изменение статуса труб");
+        cout << "Статус изменен у " << targetIds.size() << " труб.\n";
+        logAction("Пакетное изменение статуса труб. Кол-во: " + to_string(targetIds.size()));
     }
     else if (action == 3) {
-        for (auto it = pipes.begin(); it != pipes.end(); ) {
-            bool isFound = false;
-            for (int id : found) {
-                if (it->getId() == id) { isFound = true; break; }
-            }
-
-            if (isFound) {
-                it = pipes.erase(it);
-            }
-            else {
-                ++it;
-            }
+        for (int id : targetIds) {
+            pipes.erase(id);
         }
-        cout << "Найденные трубы удалены!\n";
-        logAction("Пакетное удаление труб");
+        cout << "Удалено труб: " << targetIds.size() << "\n";
+        logAction("Пакетное удаление труб. Кол-во: " + to_string(targetIds.size()));
     }
 }
 
@@ -197,8 +220,8 @@ int main() {
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
 
-    vector<Pipe> pipes;
-    vector<CS> stations;
+    unordered_map<int, Pipe> pipes;
+    unordered_map<int, CS> stations;
 
     int nextPipeId = 1;
     int nextCsId = 1;
@@ -214,21 +237,21 @@ int main() {
         case 1: {
             Pipe newPipe;
             newPipe.setId(nextPipeId);
-            nextPipeId++;
             newPipe.readConsole();
-            pipes.push_back(newPipe);
-            cout << "\nДобавлена труба, ID: " << newPipe.getId() << "\n";
-            logAction("Добавлена труба, ID: " + to_string(newPipe.getId()));
+            pipes[nextPipeId] = newPipe;
+            cout << "\nДобавлена труба, ID: " << nextPipeId << "\n";
+            logAction("Добавлена труба, ID: " + to_string(nextPipeId));
+            nextPipeId++;
             break;
         }
         case 2: {
             CS newCS;
             newCS.setId(nextCsId);
-            nextCsId++;
             newCS.readConsole();
-            stations.push_back(newCS);
-            cout << "\nДобавлена КС, ID: " << newCS.getId() << "\n";
-            logAction("Добавлена КС, ID: " + to_string(newCS.getId()));
+            stations[nextCsId] = newCS;
+            cout << "\nДобавлена КС, ID: " << nextCsId << "\n";
+            logAction("Добавлена КС, ID: " + to_string(nextCsId));
+            nextCsId++;
             break;
         }
         case 3: {
@@ -239,13 +262,13 @@ int main() {
 
             cout << "\n--- ТРУБЫ ---\n";
             if (pipes.empty()) cout << "Труб нет.\n";
-            for (auto& p : pipes) {
+            for (auto& [id, p] : pipes) {
                 p.printConsole(); 
             }
 
             cout << "\n--- КС ---\n";
             if (stations.empty()) cout << "КС нет.\n";
-            for (auto& s : stations) {
+            for (auto& [id, s] : stations) {
                 s.printConsole(); 
             }
             break;

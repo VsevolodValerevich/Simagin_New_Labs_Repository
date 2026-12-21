@@ -56,11 +56,22 @@ bool CS::stopWS() {
 }
 
 void CS::save(ostream& out) const {
-	out << id << "" << name << " " << totalWS << " " << workingWS << " " << stationClass << "\n";
+	out << id << "\n";
+	out << name << "\n";
+	out << totalWS << " " << workingWS << "\n";
+	out << stationClass << "\n";
 }
 
 void CS::load(istream& in) {
-	in >> id >> name >> totalWS >> workingWS >> stationClass;
+	in >> id;
+	in.ignore(10000, '\n');
+
+	std::getline(in, name);
+
+	in >> totalWS >> workingWS;
+	in.ignore(10000, '\n'); 
+
+	std::getline(in, stationClass);
 }
 
 string CS::getName() const {

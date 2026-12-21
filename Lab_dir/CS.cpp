@@ -6,7 +6,7 @@
 
 using namespace std;
 
-CS::CS() : name("Unknown"), totalWS(0), workingWS(0), stationClass("Unknown") {}
+CS::CS() : id(0), name("Unknown"), totalWS(0), workingWS(0), stationClass("Unknown") {}
 
 void CS::readConsole() {
 
@@ -19,14 +19,16 @@ void CS::readConsole() {
 	totalWS = GetCorrectNumber(1);
 
 	cout << "Введите число работающих цехов: ";
-	workingWS = GetCorrectNumber(0);
+	workingWS = GetCorrectNumber(0, totalWS);
 
+	cin.ignore(10000, '\n');
 	cout << "Введите класс станции: ";
 	getline(cin, stationClass);
 }
 
 void CS::printConsole() const {
 	cout << "Информация о Компрессорной станции\n";
+	cout << "Название: " << name << " ID: " << id << "\n";
 	cout << "Общее количество цехов: " << totalWS << "\n";
 	cout << "Число работающих цехов: " << workingWS << "\n";
 	cout << "Класс станции: " << stationClass << "\n";
@@ -80,7 +82,7 @@ string CS::getStationClass() const {
 
 double CS::getIdlePercentage() const {
 	if (totalWS == 0) return 0.0; 
-	return ((totalWS - workingWS) * 100.0) / totalWS;
+	return (static_cast<double>(totalWS) - workingWS) * 100.0 / totalWS;
 }
 
 int CS::getId() const {

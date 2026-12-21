@@ -22,9 +22,9 @@ void printMenu() {
     cout << "5. Редактировать КС\n";
     cout << "6. Сохранить\n";
     cout << "7. Загрузить\n";
-    cout << "8. Загрузить\n";
-    cout << "9. Загрузить\n";
-    cout << "10. Загрузить\n";
+    cout << "8. Поиск труб\n";
+    cout << "9. Поиск КС\n";
+    cout << "10. Пакетное редактирование труб\n";
     cout << "0. Выход\n";
     cout << "Выбор: ";
 }
@@ -61,7 +61,7 @@ CS& SelectCs(unordered_map<int, CS>& stations) {
     int id = GetCorrectNumber(1);
 
     auto it = stations.find(id);
-    if (it != id.end()) {
+    if (it != stations.end()) {
         return it->second;
     }
     throw runtime_error("КС с таким ИН не найдена");
@@ -117,7 +117,7 @@ vector<int> FindPipes(const unordered_map<int, Pipe>& pipes) {
     return foundIds;
 }
 
-vector<int> FindCS(const vector<CS>& stations) {
+vector<int> FindCS(const unordered_map<int, CS>& stations) {
     vector<int> foundIds;
     cout << "\n1. Поиск по названию\n2. Поиск по проценту незадействованных цехов\nВыбор: ";
     int type = GetCorrectNumber(1, 2);
@@ -231,7 +231,7 @@ int main() {
     while (true) {
 
         printMenu();
-        choice = GetCorrectNumber(1, 10);
+        choice = GetCorrectNumber(0, 10);
 
         switch (choice) {
         case 1: {
@@ -311,13 +311,8 @@ int main() {
 
             out << pipes.size() << " " << stations.size() << "\n";
 
-            for (auto& p : pipes) {
-                p.save(out);
-            }
-
-            for (auto& s : stations) {
-                s.save(out);
-            }
+            for (auto& [id, p] : pipes) p.save(out);
+            for (auto& [id, s] : stations) s.save(out);
 
             out.close();
             cout << "Данные успешно сохранены! Труб: " << pipes.size() << ", КС: " << stations.size() << "\n";
@@ -346,7 +341,7 @@ int main() {
             for (int i = 0; i < pipesCount; ++i) {
                 Pipe p;
                 p.load(in);
-                pipes.push_back(p);
+                pipes[p.getId()] = p;
 
                 if (p.getId() >= nextPipeId) {
                     nextPipeId = p.getId() + 1;
@@ -356,7 +351,7 @@ int main() {
             for (int i = 0; i < stationsCount; ++i) {
                 CS s;
                 s.load(in);
-                stations.push_back(s);
+                stations[s.getId()] = s;
 
                 if (s.getId() >= nextCsId) {
                     nextCsId = s.getId() + 1;
@@ -378,9 +373,7 @@ int main() {
             else {
                 cout << "Найдено труб: " << found.size() << "\n";
                 for (int id : found) {
-                    for (auto& p : pipes) {
-                        if (p.getId() == id) p.printConsole();
-                    }
+                    pipes.at(id).printConsole();
                 }
             }
             break;
@@ -396,9 +389,7 @@ int main() {
             else {
                 cout << "Найдено КС: " << found.size() << "\n";
                 for (int id : found) {
-                    for (auto& s : stations) {
-                        if (s.getId() == id) s.printConsole();
-                    }
+                    stations.at(id).printConsole();
                 }
             }
             break;

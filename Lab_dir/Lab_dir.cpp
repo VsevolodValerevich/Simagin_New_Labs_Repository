@@ -32,7 +32,7 @@ void printMenu() {
 void logAction(const string& action) {
     ofstream log("log.txt", ios::app);
     if (log.is_open()) {
-        log << action << "/n";
+        log << action << endl;
         log.close();
     }
 }

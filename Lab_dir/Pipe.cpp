@@ -37,11 +37,17 @@ void Pipe::changeRep(bool status) {
 }
 
 void Pipe::save(ostream& out) const {
-	out << id << "" << name << " " << length << " " << diameter << " " << repairstat << "\n";
+	out << id << "\n";
+	out << name << "\n";
+	out << length << " " << diameter << " " << repairstat << "\n";
 }
 
 void Pipe::load(istream& in) {
-	in >> id >> name >> length >> diameter >> repairstat;
+	in >> id;
+	in.ignore(10000, '\n');
+	std::getline(in, name);
+	in >> length >> diameter >> repairstat;
+	in.ignore(10000, '\n');
 }
 
 string Pipe::getName() const {

@@ -29,7 +29,8 @@ void Pipe::printConsole() const {
 	cout << "Название: " << name << "\n";
 	cout << "Длина: " << length << " км\n";
 	cout << "Диаметр: " << diameter << " мм\n";
-	cout << "Статус: " << (repairstat ? "" : "Не") << "работает\n";
+	cout << "Состояние: " << (repairstat ? "" : "Не") << "работает\n";
+	сout << "Статус соединения:"(connected ? "Занята\n" : "Свободна\n");
 }
 
 void Pipe::changeRep(bool status) {

@@ -25,6 +25,7 @@ void printMenu() {
     cout << "8. Поиск труб\n";
     cout << "9. Поиск КС\n";
     cout << "10. Пакетное редактирование труб\n";
+    cout << "11. Пакетное редактирование КС\n";
     cout << "0. Выход\n";
     cout << "Выбор: ";
 }
@@ -231,7 +232,7 @@ int main() {
     while (true) {
 
         printMenu();
-        choice = GetCorrectNumber(0, 10);
+        choice = GetCorrectNumber(0, 11);
 
         switch (choice) {
         case 1: {
@@ -398,6 +399,104 @@ int main() {
         case 10: {
             if (pipes.empty()) { cout << "Нет труб!\n"; break; }
             BatchEditPipes(pipes);
+            break;
+        }
+        case 11: {
+            if (stations.empty()) {
+                cout << "Нет созданных КС!\n";
+                break;
+            }
+
+            vector<int> found = FindCS(stations);
+            if (found.empty()) {
+                cout << "Ничего не найдено.\n";
+                break;
+            }
+
+            cout << "\nНайдено КС: " << found.size() << "\n";
+            cout << "ID найденных КС: ";
+            for (int id : found) {
+                cout << id << " ";
+            }
+            cout << "\n";
+
+            cout << "\nПрименить действие:\n";
+            cout << "1 - ко ВСЕМ найденным\n";
+            cout << "2 - выбрать конкретные ID из найденных\n";
+            int scope = GetCorrectNumber(1, 2);
+
+            vector<int> targetIds;
+
+            if (scope == 1) {
+                targetIds = found;
+            }
+            else {
+                cout << "Введите ID из списка выше (0 - закончить ввод):\n";
+                while (true) {
+                    int id = GetCorrectNumber(0);
+                    if (id == 0) {
+                        break;
+                    }
+
+                    bool inFound = false;
+                    for (int f : found) {
+                        if (f == id) {
+                            inFound = true;
+                            break;
+                        }
+                    }
+
+                    if (!inFound) {
+                        cout << "ID " << id << " не входит в список найденных! Повторите: ";
+                    }
+                    else if (stations.count(id) == 0) {
+                        cout << "КС с ID " << id << " не существует!\n";
+                    }
+                    else {
+                        targetIds.push_back(id);
+                        cout << "ID " << id << " добавлен. Следующий (0 - конец): ";
+                    }
+                }
+            }
+
+            if (targetIds.empty()) {
+                cout << "Ничего не выбрано.\n";
+                break;
+            }
+
+            cout << "\nЧто сделать с выбранными КС (" << targetIds.size() << " шт.)?\n";
+            cout << "1 - запустить цех\n";
+            cout << "2 - остановить цех\n";
+            cout << "3 - удалить\n";
+            int action = GetCorrectNumber(1, 3);
+
+            if (action == 1) {
+                int successCount = 0;
+                for (int id : targetIds) {
+                    if (stations.at(id).startWS()) {
+                        ++successCount;
+                    }
+                }
+                cout << "Цех запущен у " << successCount << " из " << targetIds.size() << " КС.\n";
+                logAction("Пакетный запуск цехов КС. Выбрано: " + to_string(targetIds.size()));
+            }
+            else if (action == 2) {
+                int successCount = 0;
+                for (int id : targetIds) {
+                    if (stations.at(id).stopWS()) {
+                        ++successCount;
+                    }
+                }
+                cout << "Цех остановлен у " << successCount << " из " << targetIds.size() << " КС.\n";
+                logAction("Пакетная остановка цехов КС. Выбрано: " + to_string(targetIds.size()));
+            }
+            else if (action == 3) {
+                for (int id : targetIds) {
+                    stations.erase(id);
+                }
+                cout << "Удалено КС: " << targetIds.size() << "\n";
+                logAction("Пакетное удаление КС. Кол-во: " + to_string(targetIds.size()));
+            }
             break;
         }
         case 0: {

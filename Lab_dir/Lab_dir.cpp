@@ -26,6 +26,8 @@ void printMenu() {
     cout << "9. Поиск КС\n";
     cout << "10. Пакетное редактирование труб\n";
     cout << "11. Пакетное редактирование КС\n";
+    cout << "12. Соединение КС трубой\n";
+    cout << "13. Топологическая сортировка\n";
     cout << "0. Выход\n";
     cout << "Выбор: ";
 }
@@ -232,7 +234,7 @@ int main() {
     while (true) {
 
         printMenu();
-        choice = GetCorrectNumber(0, 11);
+        choice = GetCorrectNumber(0, 13);
 
         switch (choice) {
         case 1: {

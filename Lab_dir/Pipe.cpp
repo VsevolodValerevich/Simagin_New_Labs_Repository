@@ -30,7 +30,7 @@ void Pipe::printConsole() const {
 	cout << "Длина: " << length << " км\n";
 	cout << "Диаметр: " << diameter << " мм\n";
 	cout << "Состояние: " << (repairstat ? "" : "Не") << "работает\n";
-	сout << "Статус соединения:"(connected ? "Занята\n" : "Свободна\n");
+	cout << "Статус соединения: " << (connected ? "Занята\n" : "Свободна\n");
 }
 
 void Pipe::changeRep(bool status) {
@@ -40,14 +40,14 @@ void Pipe::changeRep(bool status) {
 void Pipe::save(ostream& out) const {
 	out << id << "\n";
 	out << name << "\n";
-	out << length << " " << diameter << " " << repairstat << "\n";
+	out << length << " " << diameter << " " << repairstat << connected << fromCsId << toCsId << "\n";
 }
 
 void Pipe::load(istream& in) {
 	in >> id;
 	in.ignore(10000, '\n');
 	std::getline(in, name);
-	in >> length >> diameter >> repairstat;
+	in >> length >> diameter >> repairstat >> connected >> fromCsId >> toCsId;
 	in.ignore(10000, '\n');
 }
 
@@ -87,9 +87,6 @@ void Pipe::disconnect() {
 	connected = false;
 }
 
-bool Pipe::free() const {
-	return !connected;
-}
 
 int Pipe::getFromCsId() const {
 	return fromCsId;

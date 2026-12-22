@@ -40,6 +40,8 @@ public:
 	
 	void connect(int fromId, int toId);
 	void disconnect();
+
+	bool getConnected() const;
 };
 
 

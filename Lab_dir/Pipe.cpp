@@ -95,3 +95,7 @@ int Pipe::getFromCsId() const {
 int Pipe::getToCsId() const {
 	return toCsId;
 }
+
+bool Pipe::getConnected() const {
+	return connected;
+}

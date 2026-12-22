@@ -34,6 +34,13 @@ public:
 
 	int getId() const;
 	void setId(int newId);
+
+	bool isFree() const;
+	int getFromCsId() const;
+	int getToCsId() const;
+	
+	void connect(int fromId, int toId);
+	void disconnect();
 };
 
 

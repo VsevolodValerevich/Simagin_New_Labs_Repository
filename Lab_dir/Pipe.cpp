@@ -73,3 +73,15 @@ int Pipe::getId() const {
 void Pipe::setId(int newId) {
 	id = newId;
 }
+
+void Pipe::connect(from, to) {
+	fromCsId = from;
+	toCsId = to;
+	connected = true;
+}
+
+void Pipe::disconnect() {
+	fromCsId = 0;
+	toCsId = 0;
+	connected = false;
+}

@@ -85,3 +85,15 @@ void Pipe::disconnect() {
 	toCsId = 0;
 	connected = false;
 }
+
+bool Pipe::free() const {
+	return !connected;
+}
+
+int Pipe::getFromCsId() const {
+	return fromCsId;
+}
+
+int Pipe::getToCsId() const {
+	return toCsId;
+}

@@ -35,7 +35,7 @@ public:
 	int getId() const;
 	void setId(int newId);
 
-	bool isFree() const;
+	bool free() const;
 	int getFromCsId() const;
 	int getToCsId() const;
 	

@@ -17,7 +17,7 @@ void Pipe::readConsole() {
 	length = GetCorrectNumber(0.1);
 
 	cout << "Введите диаметр (мм): ";
-	diameter = GetCorrectNumber(0.1);
+	diameter = GetCorrectDiameter();
 
 	int repInput;
 	cout << "Труба в ремонте? (1 - Да, 0 - Нет): ";
@@ -74,7 +74,7 @@ void Pipe::setId(int newId) {
 	id = newId;
 }
 
-void Pipe::connect(from, to) {
+void Pipe::connect(int from, int to) {
 	fromCsId = from;
 	toCsId = to;
 	connected = true;

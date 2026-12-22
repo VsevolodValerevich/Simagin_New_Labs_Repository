@@ -19,3 +19,14 @@ template <typename T>
 T GetCorrectNumber(T min) {
 	return GetCorrectNumber(min, (std::numeric_limits<T>::max)());
 }
+
+inline double GetCorrectDiameter() {
+	std::cout << "ֲûבונטעו הטאלוענ ענףבû:\n";
+	std::cout << "1 - 500 לל\n2 - 700 לל\n3 - 1000 לל\n4 - 1400 לל\n";
+	int choice = GetCorrectNumber(1, 4);
+
+	if (choice == 1) return 500.0;
+	if (choice == 2) return 700.0;
+	if (choice == 3) return 1000.0;
+	return 1400.0;
+}

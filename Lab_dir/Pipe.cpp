@@ -4,7 +4,7 @@
 #include "utils.h"
 using namespace std;
 
-Pipe::Pipe() : id(0), name("Unknown"), length(0.0), diameter(0.0), repairstat(false) {}
+Pipe::Pipe() : id(0), name("Unknown"), length(0.0), diameter(0.0), repairstat(false), connected(false), fromCsId(0), toCsId(0) {}
 
 void Pipe::readConsole() {
 

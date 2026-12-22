@@ -12,6 +12,10 @@ private:
 	double length;
 	double diameter;
 	bool repairstat;
+
+	bool connected;
+	int fromCsId;
+	int toCsId;
 public:
 	Pipe();
 
